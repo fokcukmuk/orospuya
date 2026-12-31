@@ -45,7 +45,7 @@ try{
   }
  }
 }catch(e){}
-let page="home",person=0,section=0,index=0
+let page=typeof location!=="undefined"&&location.pathname.endsWith("/preview.html")?"reveal":"home",person=0,section=0,index=0
 const main=document.getElementById("main")
 function el(tag,cls,txt){
  const n=document.createElement(tag)
@@ -254,6 +254,48 @@ function next(){
  else if(section===0){section=1;index=0}
  render()
 }
+let previewMode=typeof location!=="undefined"&&location.pathname.endsWith("/preview.html")
+function archiveCard(entry){
+ const card=el("article","archive-card")
+ const head=el("header","archive-card-head")
+ head.append(art("442377piybrqdxh.png","archive-avatar",""),el("h3","",entry.name))
+ card.append(head)
+ const lines=String(entry.text||"").split("\n")
+ const markers=new Map()
+ questions.forEach(group=>group.forEach((q,n)=>markers.set(String(n+1)+" "+q,q)))
+ let current=null,body=[],found=false
+ function finish(){
+  const answer=body.join("\n").trim()
+  if(current&&answer&&answer!=="bos"){current.append(el("p","archive-answer",answer));card.append(current)}
+  current=null;body=[]
+ }
+ for(const raw of lines){
+  const line=raw.trim()
+  if(titles.includes(line)||line==="not defteri"){
+   finish()
+   card.append(el("h4","archive-section",line.toLowerCase()))
+   found=true
+   if(line==="not defteri"){current=el("div","archive-question")}
+  }else if(markers.has(line)){
+   finish()
+   current=el("div","archive-question")
+   current.append(el("p","archive-label",markers.get(line)))
+   found=true
+  }else if(current){body.push(raw)}
+ }
+ finish()
+ if(!found)card.append(el("p","archive-answer",entry.text))
+ return card
+}
+function sampleArchive(){
+ const list=el("div","archive-grid")
+ const examples=[
+  {name:"yuzu",text:["anketler",titles[0],"1 "+questions[0][0],"cok eglenceli biri oldugunu dusunmustum","","2 "+questions[0][1],"komik  merakli  nazik","","not defteri","gelecek yil daha cok oyun oynayalim"].join("\n")},
+  {name:"mika",text:["anketler",titles[0],"1 "+questions[0][0],"anime seviyoruz diye konusmustuk","","not defteri","yil sonu icin guzel bir ani olsun"].join("\n")}
+ ]
+ examples.forEach(entry=>list.append(archiveCard(entry)))
+ return list
+}
 function reveal(){
  const p=paper("arsiv")
  const arrived=Date.now()>=Date.parse("2027-01-01T00:00:00+03:00")
@@ -276,6 +318,12 @@ function reveal(){
   stage.append(confetti)
  }
  p.append(stage)
+ p.append(action(previewMode?"ornegi kapat":"ornek gorunum",()=>{previewMode=!previewMode;render()}))
+ if(previewMode){
+  p.append(el("p","status","ornek cevaplar sadece onizleme"),sampleArchive())
+  p.append(action("ana sayfa",()=>go("home")))
+  return
+ }
  if(arrived){
   const book=data.books[0]
   const saved=el("div","archive-entries")
@@ -297,9 +345,7 @@ function reveal(){
   if(archiveMessage)saved.append(el("p","status",archiveMessage))
   else if(!publishedEntries.length)saved.append(el("p","status","yayimlanan cevap yok"))
   publishedEntries.forEach(entry=>{
-   const item=el("div","archive-entry")
-   item.append(el("h3","",entry.name),el("p","archive-answer",entry.text))
-   saved.append(item)
+   saved.append(archiveCard(entry))
   })
   p.append(saved)
  }else p.append(el("p","status","cevaplar ve not gece yarisi burada gorunecek"))

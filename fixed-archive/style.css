@@ -294,3 +294,14 @@ nav button:nth-child(4){background-image:url("assets/pictures/268070xewbgvedx.pn
 
 .archive-answer{white-space:pre-wrap;overflow-wrap:anywhere}
 .archive-entry{border-bottom:1px dotted #d8a4ba;padding:5px 0}
+
+.archive-grid,.archive-entries{display:grid;gap:12px;margin:12px 0}
+.archive-grid{grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+.archive-card{background:#fffafd;border:1px solid #cbb5cf;box-shadow:2px 3px 0 #e8dce9;padding:12px;min-width:0;overflow-wrap:anywhere}
+.archive-card-head{display:flex;align-items:center;gap:9px;border-bottom:3px double #ccb5d0;padding-bottom:8px}
+.archive-avatar{width:42px;height:42px;object-fit:cover;border:2px solid #fff;outline:1px solid #cbb5cf}
+.archive-card h3{margin:0;color:#735378;font:italic 22px Georgia,serif}
+.archive-section{font:italic 16px Georgia,serif;color:#735378;margin:12px 0 4px}
+.archive-question{padding:6px 0;border-bottom:1px dotted #d6c2d6}
+.archive-label{font:12px/1.5 Tahoma,Arial,sans-serif;color:#77647b;margin:0 0 3px}
+.archive-card .archive-answer{font:15px/1.5 Georgia,serif;color:#443747;margin:0}
