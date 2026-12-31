@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>yil sonu defteri</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+<header class="masthead" aria-hidden="true">
+ <img class="bunting" src="assets/pictures/177368pqffsbyka.png" alt="">
+ <img class="header-stamp" src="assets/pictures/745223nuqpfloaa.png" alt="">
+ <div class="header-portraits">
+  <img src="assets/pictures/442377piybrqdxh.png" alt="">
+  <img src="assets/pictures/314948jjqqicpso.png" alt="">
+  <img src="assets/pictures/307130wdlgqftlq.png" alt="">
+ </div>
+</header>
+<div class="layout">
+<main id="main"></main>
+<aside>
+<section class="box nav-box">
+<h2>gezinme</h2>
+<nav aria-label="sayfalar">
+<button data-page="home" class="active">ana sayfa</button>
+<button data-page="quiz">anketler</button>
+<button data-page="letters">not defterim</button>
+<button data-page="reveal">arsiv</button>
+</nav>
+</section>
+<div class="badge-shelf" aria-label="gorseller">
+<img class="badge-wide" src="assets/pictures/942175yhykcwfuy.png" alt="">
+<img class="badge-name" src="assets/pictures/871655gylhfzksv.png" alt="Noumi Kudryavka">
+<img class="badge-small" src="assets/pictures/572136nqzfsylui.gif" alt="">
+<img class="badge-small" src="assets/pictures/317921srsqnxioy.gif" alt="">
+</div>
+
+
+<section class="box">
+<h2>defterim</h2>
+<div id="profiles"></div>
+</section>
+<section class="box">
+<h2>geri sayim</h2>
+<div id="clock" class="clock"></div>
+<p class="small" id="countdown-status">1 ocak 2027 gece yarisi</p>
+</section>
+<section class="box music-box">
+<h2>muzik</h2>
+<div class="player"><button id="play" aria-label="cal veya duraklat">▶</button><span id="track">☆ 2000s nightcore playlist ☆</span><button id="mute">ses</button></div>
+<div class="seek-row"><input id="seek" type="range" min="0" max="1000" value="0" aria-label="parca konumu"><span id="duration">0:00</span></div>
+<label class="repeat"><input id="loop" type="checkbox"> tekrar</label>
+<label class="filepick">kendi parcan <input id="musicfile" type="file" accept="audio/*"></label>
+<audio id="audio" preload="none"></audio>
+</section>
+<section class="box">
+<h2>ziyaretler</h2>
+<div id="visits" class="counter"></div>
+<p class="small">bu cihazdaki ziyaretler</p>
+</section>
+</aside>
+</div>
+</div>
+<script src="374198kfjrplaa.js"></script>
+<script src="826417dfjklmna.js"></script>
+<script>document.getElementById("audio").src=URL.createObjectURL(new Blob(window.musicParts.map(p=>Uint8Array.from(atob(p),c=>c.charCodeAt(0))),{type:"audio/mpeg"}));window.musicParts=null;</script>
+<script src="app.js"></script>
+</body>
+</html>
